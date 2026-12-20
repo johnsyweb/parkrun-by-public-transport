@@ -1,5 +1,7 @@
 paranoid: true
-minimumReleaseAge: 10080  # 7 days in minutes (7 * 24 * 60)
+packageManagerStrictVersion: true
+# 7 days — aligned with Renovate minimumReleaseAge in johnsyweb/renovate-config
+minimumReleaseAge: 10080
 
 # why-is-node-running@3.2.2: npm provenance present on 3.2.0 but not on 3.2.2
 # (known aube default exception; pin locally for this aube version).

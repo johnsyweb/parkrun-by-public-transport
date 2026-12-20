@@ -69,11 +69,13 @@ New to the project? Start here:
 
 The `.mise.toml` file specifies the required versions:
 
-- Node.js LTS
-- aube latest
+- Node.js 24 (LTS)
+- aube 2.11.3, matching `packageManager` in `package.json`
+
+Installs follow the paranoid settings in [`aube-workspace.yaml`](aube-workspace.yaml) (see [ADR 0001](docs/adr/0001-aube-paranoid-package-manager.md)). `mise run cibuild` runs the same gate as CI: frozen install, audit, Playwright browsers and `aube run check`.
 
 > [!NOTE]
-> GitHub Actions uses the same versions via `jdx/mise-action@v2`, ensuring consistent environments between local development and CI/CD.
+> GitHub Actions uses the same versions via `jdx/mise-action`, ensuring consistent environments between local development and CI/CD.
 
 ### Development Server
 
@@ -122,6 +124,10 @@ upload target, set `LIGHTHOUSE_UPLOAD_TARGET`.
 Sorting by your location or showing the "You are here" marker uses the browser
 geolocation API. The app only stores your preferences (not your coordinates)
 in localStorage. You can deny location access and still use the app.
+
+### Dependencies
+
+Dependencies are updated by [Renovate](https://docs.renovatebot.com/) using the shared [johnsyweb/renovate-config](https://github.com/johnsyweb/renovate-config) preset, with access and the `require-ci-clean-build` branch ruleset managed in [johnsyweb/github-infra](https://github.com/johnsyweb/github-infra). The ruleset requires `renovate-verify`, `check` and `build`. The `aube-lock` workflow regenerates `aube-lock.yaml` and runs `./script/cibuild` on Renovate branches; for other pull requests the `renovate-verify` job in `deploy.yml` passes once `check` and `build` succeed (see [ADR 0002](docs/adr/0002-renovate-for-dependency-updates.md)). Run `mise run update-deps` to bump within the ranges in `package.json` locally.
 
 ### Contributing
 
