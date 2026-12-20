@@ -125,6 +125,10 @@ Sorting by your location or showing the "You are here" marker uses the browser
 geolocation API. The app only stores your preferences (not your coordinates)
 in localStorage. You can deny location access and still use the app.
 
+### Dependencies
+
+Dependencies are updated by [Renovate](https://docs.renovatebot.com/) using the shared [johnsyweb/renovate-config](https://github.com/johnsyweb/renovate-config) preset, with access and the `require-ci-clean-build` branch ruleset managed in [johnsyweb/github-infra](https://github.com/johnsyweb/github-infra). The ruleset requires `renovate-verify`, `check` and `build`. The `aube-lock` workflow regenerates `aube-lock.yaml` and runs `./script/cibuild` on Renovate branches; for other pull requests the `renovate-verify` job in `deploy.yml` passes once `check` and `build` succeed (see [ADR 0002](docs/adr/0002-renovate-for-dependency-updates.md)). Run `mise run update-deps` to bump within the ranges in `package.json` locally.
+
 ### Contributing
 
 First-time contributors are welcome. A good first change is a copy edit in the
