@@ -69,11 +69,13 @@ New to the project? Start here:
 
 The `.mise.toml` file specifies the required versions:
 
-- Node.js LTS
-- aube latest
+- Node.js 24 (LTS)
+- aube 2.11.3, matching `packageManager` in `package.json`
+
+Installs follow the paranoid settings in [`aube-workspace.yaml`](aube-workspace.yaml) (see [ADR 0001](docs/adr/0001-aube-paranoid-package-manager.md)). `mise run cibuild` runs the same gate as CI: frozen install, audit, Playwright browsers and `aube run check`.
 
 > [!NOTE]
-> GitHub Actions uses the same versions via `jdx/mise-action@v2`, ensuring consistent environments between local development and CI/CD.
+> GitHub Actions uses the same versions via `jdx/mise-action`, ensuring consistent environments between local development and CI/CD.
 
 ### Development Server
 

@@ -1,4 +1,6 @@
 [tools]
-node = "lts"
-aube = "latest"
+node = "24"
+aube = "2.11.3"
 
+[task_config]
+includes = ["./script"]

@@ -39,6 +39,20 @@ jobs:
         with:
           github_token: ${{ secrets.GITHUB_TOKEN }}
 
+      - name: Cache aube store
+        uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        with:
+          path: ~/.local/share/aube/store
+          key: ${{ runner.os }}-aube-${{ hashFiles('aube-lock.yaml') }}
+          restore-keys: |
+            ${{ runner.os }}-aube-
+
+      - name: Install dependencies
+        run: ./script/ci-install
+
+      - name: Audit dependencies
+        run: ./script/audit
+
       - name: Type check
         run: aube run typecheck
 
@@ -78,6 +92,17 @@ jobs:
         with:
           github_token: ${{ secrets.GITHUB_TOKEN }}
 
+      - name: Cache aube store
+        uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        with:
+          path: ~/.local/share/aube/store
+          key: ${{ runner.os }}-aube-${{ hashFiles('aube-lock.yaml') }}
+          restore-keys: |
+            ${{ runner.os }}-aube-
+
+      - name: Install dependencies
+        run: ./script/ci-install
+
       - name: Build (fetch data, icons, TypeScript, sitemap, Vite)
         run: aube run build
         env:
@@ -97,6 +122,21 @@ jobs:
         uses: actions/upload-pages-artifact@fc324d3547104276b827a68afc52ff2a11cc49c9
         with:
           path: ./dist
+
+  # Branch ruleset requires renovate-verify. aube-lock publishes it on renovate/**
+  # pushes; this job covers every other pull request so merges are not blocked.
+  renovate-verify:
+    needs: [check, build]
+    if: github.event_name == 'pull_request' && !startsWith(github.head_ref, 'renovate/')
+    runs-on: ubuntu-latest
+    steps:
+      - name: Harden Runner
+        uses: step-security/harden-runner@a0aec960f8e7f7f2a0335a089fb53d28a4bedeab # v2.24.0
+        with:
+          egress-policy: audit
+
+      - name: Non-Renovate merge gate
+        run: echo "CI jobs green; renovate-verify satisfied for non-Renovate PRs."
 
   deploy:
     if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'

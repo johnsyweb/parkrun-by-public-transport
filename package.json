@@ -41,5 +41,6 @@
     "typescript-eslint": "^8.75.0",
     "vite": "^8.4.3",
     "vitest": "5.1.2"
-  }
+  },
+  "packageManager": "aube@2.11.3"
 }
