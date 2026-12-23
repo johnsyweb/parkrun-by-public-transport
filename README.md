@@ -186,3 +186,7 @@ The app uses browser localStorage to cache data files:
 MIT License - see [LICENSE](LICENSE) file for details.
 
 By [Pete Johns](https://www.johnsy.com/) ([@johnsyweb](https://github.com/johnsyweb)). Not officially associated with parkrun. Written by parkrun volunteers for parkrun volunteers.
+
+## Dependency audit
+
+Dependencies are audited on every pull request and push to `main`, and weekly by the [`aube-audit`](.github/workflows/aube-audit.yml) workflow.
