@@ -9,7 +9,7 @@ Dependabot's npm ecosystem does not refresh `aube-lock.yaml`, and its weekly PRs
 ## Decision
 
 1. **Mend Renovate (hosted)** owns npm and GitHub Actions updates via [johnsyweb/renovate-config](https://github.com/johnsyweb/renovate-config).
-2. **aube-lock workflow** on `renovate/**` regenerates `aube-lock.yaml`, runs `./script/cibuild`, and publishes Check Runs on the final HEAD (mirroring `check` and `build`).
+2. **aube-lock workflow** on `renovate/**` regenerates `aube-lock.yaml`, runs `./script/cibuild`, and publishes the `renovate-verify` Check Run on the final HEAD. After a lockfile commit it starts the CI workflows with `workflow_dispatch`, so the real required checks run on that commit. It never publishes copies of those checks: a copy can pass before the real CI has finished.
 3. **Merge gate** — the `require-ci-clean-build` ruleset, managed in [johnsyweb/github-infra](https://github.com/johnsyweb/github-infra), requires `renovate-verify`, `check` and `build`. aube-lock publishes `renovate-verify` on Renovate pushes; the `renovate-verify` job in `deploy.yml` publishes the same name for every other pull request once `check` and `build` pass, so human PRs are not blocked.
 4. **Renovate membership** is declared in github-infra.
 5. **Atomic cutover** — `.github/dependabot.yml` and `dependabot-auto-merge.yml` are removed in the same change as Renovate lands.
