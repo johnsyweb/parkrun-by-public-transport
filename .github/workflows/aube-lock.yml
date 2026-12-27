@@ -6,7 +6,7 @@ name: aube-lock
 
 on:
   push:
-    branches: ['renovate/**']
+    branches: ["renovate/**"]
 
 permissions:
   contents: write
