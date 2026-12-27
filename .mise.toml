@@ -1,6 +1,6 @@
 [tools]
 node = "26"
-aube = "2.12.1"
+aube = "2.13.0"
 
 [task_config]
 includes = ["./script"]
