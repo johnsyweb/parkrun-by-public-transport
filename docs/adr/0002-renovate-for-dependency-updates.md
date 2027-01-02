@@ -13,7 +13,7 @@ Dependabot's npm ecosystem does not refresh `aube-lock.yaml`, and its weekly PRs
 3. **Merge gate** — the `require-ci-clean-build` ruleset, managed in [johnsyweb/github-infra](https://github.com/johnsyweb/github-infra), requires `renovate-verify`, `check` and `build`. aube-lock publishes `renovate-verify` on Renovate pushes; the `renovate-verify` job in `deploy.yml` publishes the same name for every other pull request once `check` and `build` pass, so human PRs are not blocked.
 4. **Renovate membership** is declared in github-infra.
 5. **Atomic cutover** — `.github/dependabot.yml` and `dependabot-auto-merge.yml` are removed in the same change as Renovate lands.
-6. **Cooling** — Renovate `minimumReleaseAge: 7 days`; aube `minimumReleaseAge: 10080` (minutes).
+6. **Cooling** — Renovate `minimumReleaseAge: 7 days`; aube `minimumReleaseAge: 10080` (minutes). Temporary `minimumReleaseAgeExclude` entries and security overrides carry a removal marker, and glyptodont (`./script/todos`) fails CI once that marker is older than the cooling window.
 7. **Commits** — Conventional Commits `chore(deps): …`.
 8. **Local** — `mise run update-deps` runs `aube outdated` then `aube update` (within ranges).
 9. **allowBuilds** — fail closed; human review when a new lifecycle script appears.

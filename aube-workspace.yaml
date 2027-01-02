@@ -2,6 +2,9 @@ paranoid: true
 packageManagerStrictVersion: true
 # 7 days — aligned with Renovate minimumReleaseAge in johnsyweb/renovate-config
 minimumReleaseAge: 10080
+# Transitive security pins for advisories published after the current lockfile.
+overrides:
+  minimatch: '>=11.0.25' # TODO: remove this override
 
 # why-is-node-running@3.2.2: npm provenance present on 3.2.0 but not on 3.2.2
 # (known aube default exception; pin locally for this aube version).
