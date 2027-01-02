@@ -1,0 +1,8 @@
+# Matches the 7-day minimumReleaseAge: temporary overrides are stale after that.
+max_age_in_days: 7
+# aube-lock.yaml integrity hashes contain XXX, so only TODO markers count.
+keywords:
+  - TODO
+documentation_files:
+  - README.md
+  - .glyptodont.yaml

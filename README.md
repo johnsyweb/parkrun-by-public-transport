@@ -72,7 +72,7 @@ The `.mise.toml` file specifies the required versions:
 - Node.js 24 (LTS)
 - aube 2.12.1, matching `packageManager` in `package.json`
 
-Installs follow the paranoid settings in [`aube-workspace.yaml`](aube-workspace.yaml) (see [ADR 0001](docs/adr/0001-aube-paranoid-package-manager.md)). `mise run cibuild` runs the same gate as CI: frozen install, audit, Playwright browsers and `aube run check`.
+Installs follow the paranoid settings in [`aube-workspace.yaml`](aube-workspace.yaml) (see [ADR 0001](docs/adr/0001-aube-paranoid-package-manager.md)). `mise run cibuild` runs the same gate as CI: frozen install, audit, overdue TODO check, Playwright browsers and `aube run check`.
 
 > [!NOTE]
 > GitHub Actions uses the same versions via `jdx/mise-action`, ensuring consistent environments between local development and CI/CD.
@@ -190,3 +190,5 @@ By [Pete Johns](https://www.johnsy.com/) ([@johnsyweb](https://github.com/johnsy
 ## Dependency audit
 
 Dependencies are audited on every pull request and push to `main`, and weekly by the [`aube-audit`](.github/workflows/aube-audit.yml) workflow.
+
+When a security fix is too new for `minimumReleaseAge`, add that release to `minimumReleaseAgeExclude` in [`aube-workspace.yaml`](aube-workspace.yaml) and mark temporary overrides with a `TODO`. [glyptodont](https://github.com/johnsyweb/glyptodont) fails CI and `mise run cibuild` once a TODO is more than seven days old, so those pins are removed after the release has aged out. Run the check with `mise run todos`, which needs Docker and the full git history.

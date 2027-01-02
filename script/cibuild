@@ -7,5 +7,6 @@ cd "$root/.."
 
 "$root/ci-install"
 "$root/audit"
+"$root/todos"
 aube exec playwright install --with-deps chromium
 aube run check
